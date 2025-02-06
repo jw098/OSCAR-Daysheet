@@ -1,6 +1,6 @@
 {
     "name": "OSCAR EMR Save Daysheet",
-    "version": "0.1",
+    "version": "0.2",
     "manifest_version": 2,
     "description": "Save the daysheet for OSCAR EMR.",
     "permissions": [
