@@ -15,9 +15,9 @@ document.addEventListener("DOMContentLoaded", function () {
     window.open("https://github.com/jw098/OSCAR-Daysheet");
   });
 
-  // document.querySelector("#firefox").addEventListener("click", function () {
-  //   window.open("https://addons.mozilla.org/en-US/firefox/addon/");
-  // });
+  document.querySelector("#firefox").addEventListener("click", function () {
+    window.open("https://addons.mozilla.org/en-US/firefox/addon/oscar-emr-save-daysheet/");
+  });
 
   document.querySelector("#enable").addEventListener("click", function () {
     toggleEnabled(true, settingsSavedReloadMessage);
