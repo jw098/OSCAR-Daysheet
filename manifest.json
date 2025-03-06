@@ -1,8 +1,8 @@
 {
-    "name": "OSCAR EMR Save Daysheet",
-    "version": "0.2",
+    "name": "Save Daysheet",
+    "version": "0.3",
     "manifest_version": 2,
-    "description": "Save the daysheet for OSCAR EMR.",
+    "description": "Save snapshot of webpage.",
     "permissions": [
         "storage"
     ],
@@ -19,7 +19,7 @@
     },
     "browser_specific_settings": {
         "gecko": {
-          "id": "{56ddab07-f7e7-494e-b00e-22b2e6494cb9}"
+          "id": "{6230e4c1-4ffc-4f8f-8384-f27e1048bd59}"
         }
     },
     "browser_action": {

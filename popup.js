@@ -16,7 +16,7 @@ document.addEventListener("DOMContentLoaded", function () {
   });
 
   document.querySelector("#firefox").addEventListener("click", function () {
-    window.open("https://addons.mozilla.org/en-US/firefox/addon/oscar-emr-save-daysheet/");
+    window.open("https://addons.mozilla.org/en-US/firefox/addon/save-snapshot/");
   });
 
   document.querySelector("#enable").addEventListener("click", function () {
