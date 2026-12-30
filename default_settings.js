@@ -4,7 +4,7 @@ const defaultSettings = {
 
   // url: "",
   date_offset: 3,
-  check_frequency: 1,
+  check_frequency: 0, // hours. 0 means once per day
   provider_number:{
     providernum_1: "",
     providernum_2: "",

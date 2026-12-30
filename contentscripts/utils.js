@@ -35,39 +35,9 @@ function getProviderList(providersObject){
 	providerList.push(providersObject.providernum_20);
 
 	// console.log(providerList);
-	return providerList.filter(val => val !== "");
+	return providerList.map(val => val.trim()).filter(val => val !== "");
 
 }
-
-/*
-- returns a promise that returns the xmlhttp response text
-*/
-function getXMLHTTP(theURL){
-	let myPromise = new Promise(function (resolve, reject){
-		let xmlhttp = new XMLHttpRequest();
-		xmlhttp.open("GET", theURL, true);
-		
-		xmlhttp.onload = function(){
-			if (xmlhttp.status == 200) {
-				resolve(xmlhttp.responseText);
-      		} 
-			else {
-				console.trace();
-				console.log("File not found: " + theURL);
-				reject(new Error(theURL + "File not Found"));
-      		}
-		};
-		xmlhttp.onerror = function () {
-			console.trace();
-			console.log("File not found: " + theURL);
-			reject(new Error(theURL + "File not Found"));
-		};
-		xmlhttp.send();
-	});
-
-	return myPromise;
-}
-
 
 function getURLOrigin(){
 	const  urlElements = (window.location.pathname.split('/', 2));
@@ -138,4 +108,29 @@ function todayPlusOffset(dayOffset){
 	let targetDate = new Date();
 	targetDate.setDate(targetDate.getDate()+dayOffset);
 	return targetDate;
+}
+
+// Date -> String as YYYY-MM-DD
+function toDateString(date){
+	return date.toLocaleDateString('en-CA');
+}
+
+// String as YYYY-MM-DD -> Date, at midnight local time
+function dateFromString(dateString){
+	const [year, month, day] = dateString.split('-').map(Number);
+	return new Date(year, month-1, day);
+}
+
+// String as YYYY-M-D (as used by the DS button) -> String as YYYY-MM-DD. null if not a date.
+function normalizeDateString(dateString){
+	if (!/^\d{4}-\d{1,2}-\d{1,2}$/.test(dateString)){
+		return null;
+	}
+	return toDateString(dateFromString(dateString));
+}
+
+// returns the saved Daysheet for the given provider and date (YYYY-MM-DD). undefined if there is none.
+function findDaysheet(saveDaysheet, providerNum, dateString){
+	const provider = (saveDaysheet || []).find((item) => item.providerNum == providerNum);
+	return ((provider && provider.daysheets) || []).find((daysheet) => toDateString(daysheet.date) == dateString);
 }

@@ -33,9 +33,6 @@ async function checkEnabled_Daysheets(){
 
 // just for testing
 async function getDaysheetSettings(){
-  const lastCheckObject = await browser.storage.local.get("daysheet_lastChecked");
-	let lastCheck = lastCheckObject.daysheet_lastChecked;
-	console.log("Last check: " + lastCheck);
   console.log(await browser.storage.local.get("saveDaysheet"));
 }
 
@@ -93,27 +90,12 @@ async function displayDaysheets(){
   const selected_date_node = document.getElementById("selected_date");
   const selected_date_string = selected_date_node.value;
 
-  let table_to_display = [];
-  for (let providerDaysheets of providerDaysheetsList){
-    const providerNum = providerDaysheets.providerNum;
-    if (providerNum == selected_provider_num){
-      const daysheetList = providerDaysheets.daysheets;
-      if (daysheetList == null){
-        displayNullDaysheet();
-        return;
-      }
-      for (let daysheet of daysheetList){
-        const date = daysheet.date;
-        const date_string = date.toLocaleDateString('en-CA');	
-        if (date_string == selected_date_string){
-          table_to_display = daysheet.table;
-        }
-      }
-    }
+  const daysheet = findDaysheet(providerDaysheetsList, selected_provider_num, selected_date_string);
+  if (daysheet == null){
+    displayNullDaysheet();
+    return;
   }
-  // const oneTable = providerDaysheetsList[0].daysheets[0].table;
-  // console.log(table_to_display);
-  displayOneDaysheet(table_to_display);
+  displayOneDaysheet(daysheet.table, daysheet.fetchedAt);
 
 }
 
@@ -137,15 +119,21 @@ function displayNullDaysheet(){
   }
 
   const label = document.createElement('label');
-  label.textContent = "No daysheet data to display. Likely invalid provider number."
+  label.textContent = "No daysheet saved for this provider and date. Load/refresh the OSCAR Schedule page, or check the provider number in the settings."
   section.appendChild(label);
 }
 
-async function displayOneDaysheet(table){
+async function displayOneDaysheet(table, fetchedAt){
   const section = document.getElementById("displayed_table");
   // first remove existing tables 
   while (section.firstChild) {
     section.removeChild(section.firstChild);
+  }
+
+  if (fetchedAt != null){
+    const savedLabel = document.createElement('p');
+    savedLabel.textContent = "Saved: " + fetchedAt.toLocaleString();
+    section.appendChild(savedLabel);
   }
 
   // create the new table from given daysheet

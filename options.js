@@ -119,11 +119,8 @@ async function save_options() {
     }
   );
 
-  // reset last check
-  const lastCheck = new Date(-8.64e15); 
-  await browser.storage.local.set({
-    daysheet_lastChecked: lastCheck
-  });
+  // allow fetching right away on the next load of the schedule page
+  await browser.storage.local.remove("daysheet_lastAttempt");
 
   (async function() {
     console.log(await browser.storage.local.get());
