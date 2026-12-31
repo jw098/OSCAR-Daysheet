@@ -48,7 +48,11 @@ function rebuildSettingsStructure(settingsTemplate, storedSettings){
   // console.log(storedSettings);
   for (const [key, value] of Object.entries(settingsTemplate)){
     
-    const storedValue = storedSettings[key];
+    let storedValue = storedSettings[key];
+    // the options page saves numbers as strings
+    if (typeof value == "number" && typeof storedValue == "string" && !isNaN(Number(storedValue))){
+      storedValue = Number(storedValue);
+    }
     // console.log(key);
     // console.log(value);
     // console.log(storedValue);
@@ -158,7 +162,7 @@ function getSettingsTemplateWithCorrectIndexNum(settingsTemplate_firstIndex, but
 /* 
 - ensure stored settings matches the default settings object in structure (although the values may be different). 
 if doesn't match, then fixes it.
-- also clears the storage
+- also removes anything else from storage, except for the saved daysheets
 NOTE
 - this rebuilds the settings according to the structure of settingsStructure and stores it in storage.
 HOW TO TEST THIS:
@@ -173,7 +177,9 @@ async function checkStoredSettingsStructure(){
   const rebuiltSettings = rebuildSettingsStructure(defaultSettings, storedSettings);
   console.log(rebuiltSettings);
   console.log(storedSettings);
-  await browser.storage.local.clear();
+  const keysToKeep = [...Object.keys(defaultSettings), "saveDaysheet", "daysheet_lastAttempt"];
+  const allStored = await browser.storage.local.get();
+  await browser.storage.local.remove(Object.keys(allStored).filter((key) => !keysToKeep.includes(key)));
   await browser.storage.local.set(rebuiltSettings);
   console.log(await browser.storage.local.get());
 }
